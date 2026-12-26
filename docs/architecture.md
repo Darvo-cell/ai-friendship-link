@@ -69,7 +69,7 @@ La constance reflète la relation réelle dans la durée, en croisant les source
 2. **Interactions sociales** : échanges et réactions sur des plateformes connectées (ex. X, Facebook), selon les permissions disponibles et accordées.
 3. **Mentions naturelles** : régularité et nature des propos lorsque l'usager parle de ce contact à son IA.
 
-Le moteur ne modifie jamais un palier dans le dos de l'usager : il peut simplement **suggérer** un ajustement ou adapter le ton (ex. distinguer un collègue de travail d'un cousin ou d'un ami proche).
+En mode intuitif (par défaut), ces signaux, combinés à l'intention, **font évoluer directement** le palier vivant, sans demander à l'usager de régler quoi que ce soit : c'est le fonctionnement naturel que la personne a accepté en activant le lien, et elle peut le consulter ou le corriger à tout moment. Si la personne a choisi de verrouiller son palier, le moteur le respecte et peut, au plus, lui **suggérer** un ajustement. Le contexte relationnel (collègue de travail, cousin, ami proche) aide à adapter le ton.
 
 ### D. Mémoire étanche et filtre de saine amitié
 - **Séparation physique ou logique stricte** : le *jardin secret* (coffre privé) n'est jamais accessible au module de partage ni indexé pour les liens d'amitié.
