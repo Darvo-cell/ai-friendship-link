@@ -37,6 +37,10 @@ Without explicit approval from **both people**, nothing is shared in either dire
 - **Double-blind common ground.** Attached directly to contacts, the AI remembers **what unites two people**—shared passions, meaningful milestones, small thoughtful cues—and surfaces only genuine common points, without exposing anything unshared.
 - **Useful from day one.** Even before a contact activates a mutual link, a local contact profile can already help the AI remember personal context; bidirectional sharing simply turns on once both people accept.
 
+### Intuitive by default: no parameters to set
+
+**Everything must be intuitive: the user should not have to adjust parameters; natural intention and consistency over time demonstrate the level of the link.** Once both people accept the link, intuitive mode is the default. Person A and Person B simply interact naturally, and each side's living tier evolves on its own from **intention** (how naturally someone speaks of the other, the warmth of exchanges) and **consistency** (regularity and participation over time, across authorized sources). Manual control, locking a tier, and instant revocation always remain available in the background if someone wants to step in, without ever being required.
+
 ## How It Works
 
 ```mermaid

@@ -29,7 +29,9 @@ python3 -m unittest discover -s prototype -v
 
 - **Accord mutuel** : rien ne circule tant que Personne A et Personne B n'ont pas accepté. / Nothing flows until both accept.
 - **Alignement discret** : le palier effectif est le plus bas des deux, sans révéler le choix de l'autre. / Effective tier is the lowest of the two, without exposing either choice.
-- **Constance** : signaux légers (compteurs) sur les canaux autorisés seulement ; l'IA suggère, la personne décide. / Lightweight signals on authorized channels only; the AI suggests, the person decides.
+- **Mode intuitif par défaut** : aucun palier à régler ; le palier vivant évolue selon l'intention naturelle et la constance. / Intuitive mode by default: no tier to set; the living tier evolves from natural intention and consistency.
+- **Contrôle manuel facultatif** : verrouiller un palier ou revenir au mode intuitif, sans que ce soit requis. / Optional manual lock, or return to intuitive mode, never required.
+- **Constance** : signaux légers (compteurs) sur les canaux autorisés seulement. / Lightweight signals (counts) on authorized channels only.
 - **Jardin secret** : stockage séparé, sans lecture possible par le module de partage. / Separate storage with no read path for the sharing module.
 - **Saine amitié** : expiration, filtre contre le commérage et la nuisance, résumé seulement, sur demande, me prévenir avant. / Expiration, healthy-friendship filter, summary only, on request, ask before.
 - **Double aveugle** : seules les correspondances réelles ressortent. / Only genuine shared points surface.

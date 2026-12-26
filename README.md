@@ -40,6 +40,10 @@ Exemple central : si deux amis (Personne A et Personne B) ont tous les deux auto
 - **Découverte en double aveugle de ce qui nous unit.** En intégrant ce lien directement aux contacts, l'IA se souvient de **ce qui unit les deux personnes** (passions communes, repères, souvenirs, attentions) et ne met de l'avant que les **points communs réels**, pour donner plus de profondeur aux interactions sans exposer ce qui n'est pas partagé.
 - **Utile dès le premier jour.** Même avant qu'un contact n'active le lien bilatéral, une fiche locale permet déjà à l'IA de retenir les repères utiles à la relation ; le partage mutuel s'active simplement le jour où les deux personnes l'acceptent.
 
+### Tout doit être intuitif : aucun paramètre à régler
+
+**Tout doit être intuitif : l'usager n'a pas à jouer dans des paramètres ; ce sont l'intention naturelle et la constance dans le temps qui démontrent le niveau du lien.** Une fois le lien accepté par les deux personnes, le mode intuitif est le mode par défaut. Personne A et Personne B interagissent naturellement, et le palier vivant de chacun évolue de lui-même à partir de **l'intention** (la façon naturelle de parler de l'autre, la chaleur des échanges) et de **la constance** (la régularité et la participation dans la durée, sur les sources autorisées). Le contrôle manuel, le verrouillage d'un palier et la révocation immédiate restent toujours disponibles en arrière-plan, si une personne souhaite intervenir, sans jamais être obligatoires.
+
 ## Architecture rapide du cercle de confiance
 
 ```mermaid

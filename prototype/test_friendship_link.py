@@ -373,5 +373,154 @@ class AccessLogAndRevocationTests(unittest.TestCase):
             link.accept("Personne C")
 
 
+class IntuitiveModeTests(unittest.TestCase):
+    """Mode intuitif : l'intention et la constance démontrent le palier, sans réglage."""
+
+    @staticmethod
+    def grow(link, party, warmth, weeks_active, exchanges):
+        for w in warmth:
+            link.observe_intention(party, w)
+        for canal in ("ai_conversations", "direct_messages", "x"):
+            link.authorize_channel(party, canal)
+            link.record_signal(party, canal, 12, weeks_active, exchanges)
+
+    def test_intuitive_mode_is_default(self):
+        link = FriendshipLink()
+        self.assertTrue(link.is_intuitive(PARTY_A))
+        self.assertTrue(link.is_intuitive(PARTY_B))
+        self.assertTrue(link.own_settings(PARTY_A)["intuitive"])
+
+    def test_starts_cautiously_without_signals(self):
+        link = FriendshipLink()
+        self.assertEqual(link.own_settings(PARTY_A)["my_tier"], Tier.ACQUAINTANCE)
+        self.assertEqual(link.effective_tier(), Tier.ACQUAINTANCE)
+
+    def test_intention_alone_evolves_tier(self):
+        link = FriendshipLink()
+        for w in (0.9, 0.85, 0.95):
+            link.observe_intention(PARTY_A, w)
+        self.assertEqual(link.own_settings(PARTY_A)["my_tier"], Tier.INNER_CIRCLE)
+        self.assertTrue(link.is_intuitive(PARTY_A))
+
+    def test_consistency_alone_evolves_tier(self):
+        link = FriendshipLink()
+        link.authorize_channel(PARTY_B, "direct_messages")
+        link.record_signal(PARTY_B, "direct_messages", 12, 8, 7)
+        self.assertGreater(link.own_settings(PARTY_B)["my_tier"], Tier.ACQUAINTANCE)
+
+    def test_intention_and_consistency_combine(self):
+        link = FriendshipLink()
+        link.observe_intention(PARTY_A, 0.9)
+        link.authorize_channel(PARTY_A, "x")
+        link.record_signal(PARTY_A, "x", 12, 1, 0)
+        score = link.living_score(PARTY_A)
+        self.assertAlmostEqual(score, round((0.9 + link.consistency_score(PARTY_A)) / 2, 3))
+
+    def test_evolution_does_not_bypass_mutual_consent(self):
+        link = FriendshipLink()
+        link.add_shareable_fact(PARTY_B, Category.LIFE_UPDATES, "Nouvelle", min_tier=Tier.ACQUAINTANCE)
+        self.grow(link, PARTY_A, (0.9, 0.9), 12, 20)
+        self.grow(link, PARTY_B, (0.9, 0.9), 12, 20)
+        link.accept(PARTY_A)
+        self.assertEqual(link.query(PARTY_A, now=NOW).items, [])
+        link.accept(PARTY_B)
+        self.assertEqual(link.query(PARTY_A, now=NOW).texts(), ["Nouvelle"])
+
+    def test_intuitive_alignment_uses_lowest_living_tier(self):
+        link = FriendshipLink()
+        link.accept(PARTY_A)
+        link.accept(PARTY_B)
+        self.grow(link, PARTY_A, (0.9, 0.85), 12, 16)   # évolue haut
+        self.grow(link, PARTY_B, (0.5, 0.55), 5, 4)     # évolue plus bas
+        a = link.own_settings(PARTY_A)["my_tier"]
+        b = link.own_settings(PARTY_B)["my_tier"]
+        self.assertGreater(a, b)
+        self.assertEqual(link.effective_tier(), b)
+        link.add_shareable_fact(PARTY_B, Category.LOGISTICS, "Réservé aux proches", min_tier=Tier.CLOSE)
+        if b < Tier.CLOSE:
+            self.assertEqual(link.query(PARTY_A, now=NOW).items, [])
+
+    def test_intuitive_tier_never_exposed_to_other(self):
+        link = FriendshipLink()
+        link.accept(PARTY_A)
+        link.accept(PARTY_B)
+        self.grow(link, PARTY_B, (0.5,), 5, 4)
+        view = link.own_settings(PARTY_A)
+        self.assertNotIn("other_tier", view)
+        self.assertNotIn("effective_tier", view)
+        rendered = repr(link.query(PARTY_A, now=NOW)).lower()
+        for leak in ("tier", "palier", "intention", "score"):
+            self.assertNotIn(leak, rendered)
+
+    def test_intention_rejects_out_of_range_and_stores_numbers_only(self):
+        link = FriendshipLink()
+        with self.assertRaises(ValueError):
+            link.observe_intention(PARTY_A, 1.5)
+        link.observe_intention(PARTY_A, 0.5)
+        self.assertTrue(all(isinstance(v, float) for v in link._sides[PARTY_A].intentions))
+
+    def test_intention_never_shared(self):
+        link = FriendshipLink()
+        link.accept(PARTY_A)
+        link.accept(PARTY_B)
+        link.observe_intention(PARTY_B, 0.42)
+        rendered = repr(link.query(PARTY_A, now=NOW)) + repr(link.own_settings(PARTY_A)) + repr(link.access_log(PARTY_A))
+        self.assertNotIn("0.42", rendered)
+
+    def test_manual_lock_overrides_and_unlock_returns_to_intuitive(self):
+        link = FriendshipLink()
+        link.accept(PARTY_A)
+        link.accept(PARTY_B)
+        self.grow(link, PARTY_A, (0.9,), 12, 16)
+        self.grow(link, PARTY_B, (0.9,), 12, 16)
+        before = link.own_settings(PARTY_B)["my_tier"]
+        link.lock_tier(PARTY_B, Tier.ACQUAINTANCE)
+        self.assertFalse(link.is_intuitive(PARTY_B))
+        self.assertEqual(link.own_settings(PARTY_B)["my_tier"], Tier.ACQUAINTANCE)
+        self.assertEqual(link.effective_tier(), Tier.ACQUAINTANCE)
+        link.observe_intention(PARTY_B, 1.0)  # même une intention forte ne lève pas le verrou
+        self.assertEqual(link.own_settings(PARTY_B)["my_tier"], Tier.ACQUAINTANCE)
+        link.unlock_tier(PARTY_B)
+        self.assertTrue(link.is_intuitive(PARTY_B))
+        self.assertGreaterEqual(link.own_settings(PARTY_B)["my_tier"], before)
+
+    def test_revocation_works_in_intuitive_mode(self):
+        link = FriendshipLink()
+        link.accept(PARTY_A)
+        link.accept(PARTY_B)
+        self.grow(link, PARTY_A, (0.9,), 12, 16)
+        self.grow(link, PARTY_B, (0.9,), 12, 16)
+        link.add_shareable_fact(PARTY_B, Category.LIFE_UPDATES, "Nouvelle", min_tier=Tier.ACQUAINTANCE)
+        self.assertTrue(link.query(PARTY_A, now=NOW).items)
+        notice = link.revoke(PARTY_A)
+        self.assertIn("désappris", notice)
+        self.assertEqual(link.query(PARTY_A, now=NOW).items, [])
+        self.assertEqual(link.query(PARTY_B, now=NOW).items, [])
+
+    def test_secret_garden_stays_hidden_in_intuitive_mode(self):
+        link = FriendshipLink()
+        link.accept(PARTY_A)
+        link.accept(PARTY_B)
+        self.grow(link, PARTY_A, (1.0,), 12, 20)
+        self.grow(link, PARTY_B, (1.0,), 12, 20)
+        link.keep_in_secret_garden(PARTY_B, "JARDIN-INTUITIF")
+        out = repr(link.query(PARTY_A, now=NOW, on_request=True)) + repr(link.access_log(PARTY_A))
+        self.assertNotIn("JARDIN-INTUITIF", out)
+
+    def test_healthy_filter_and_expiration_still_apply(self):
+        link = FriendshipLink()
+        link.accept(PARTY_A)
+        link.accept(PARTY_B)
+        self.grow(link, PARTY_A, (1.0,), 12, 20)
+        self.grow(link, PARTY_B, (1.0,), 12, 20)
+        link.add_shareable_fact(PARTY_B, Category.LIFE_UPDATES, "Commérage", min_tier=Tier.ACQUAINTANCE, gossip=True)
+        link.add_shareable_fact(
+            PARTY_B, Category.LIFE_UPDATES, "Expiré", min_tier=Tier.ACQUAINTANCE,
+            expires_at=NOW - timedelta(days=1),
+        )
+        link.add_shareable_fact(PARTY_B, Category.LIFE_UPDATES, "Utile", min_tier=Tier.ACQUAINTANCE)
+        self.assertEqual(link.query(PARTY_A, now=NOW).texts(), ["Utile"])
+
+
 if __name__ == "__main__":
     unittest.main()

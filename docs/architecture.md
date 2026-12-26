@@ -13,6 +13,16 @@ Aucune brique technique ne doit contourner le consentement humain ni trahir la c
 - **Aucun contenu brut n'est transmis à l'autre IA.** Les sources connectées servent uniquement à calculer des signaux légers de constance en privé, jamais à partager des messages privés ou des publications tels quels.
 - **Zéro zone grise.** Un usager doit toujours pouvoir voir ce qui est connecté, ce qui peut sortir, et tout couper en un geste.
 
+## 1 bis. Principe d'intuitivité : mode sans paramètre par défaut
+
+**Tout doit être intuitif : l'usager n'a pas à jouer dans des paramètres ; ce sont l'intention naturelle et la constance dans le temps qui démontrent le niveau du lien.**
+
+- **Mode intuitif par défaut.** Dès que les deux personnes ont accepté le lien, aucun palier n'a besoin d'être choisi. Chaque côté possède un **palier vivant** calculé à partir de l'**intention** (signaux légers tirés de la façon naturelle de parler de l'autre à son IA) et de la **constance** (score multi-canaux sur les sources autorisées).
+- **Départ prudent.** Sans aucun signal, le lien commence au palier *Connaissance*, puis évolue avec le temps.
+- **Alignement discret conservé.** Le palier effectif reste le plus bas des deux paliers vivants, sans révéler l'écart.
+- **Contrôle manuel facultatif.** Une personne peut verrouiller un palier (`lock_tier`) ou revenir au mode intuitif (`unlock_tier`). La révocation immédiate reste disponible à tout moment.
+- **Invariants inchangés.** Accord mutuel préalable, jardin secret isolé, filtre de saine amitié, expiration naturelle, double aveugle, journal d'accès et secret professionnel / non-nuisance.
+
 ## 2. Vue d'ensemble des briques
 
 ```mermaid
@@ -21,7 +31,7 @@ flowchart TB
     SourcesA["Sources autorisées (optionnelles)<br/>Conversations IA · Messages · X · Facebook"] --> ConstanceA["Moteur de constance & contexte<br/>(signaux légers locaux)"]
     VaultA[("Jardin secret<br/>strictement isolé")]
     ShareA[("Faits partageables<br/>catégorie · palier · expiration")]
-    ConstanceA -.->|"Suggère un palier<br/>(validation humaine requise)"| RulesA["Règles & paliers de A<br/>(privés)"]
+    ConstanceA -->|"Fait évoluer le palier vivant<br/>(intention + constance)"| RulesA["Règles & paliers de A<br/>(privés)"]
     ShareA --> FilterA["Filtre de saine amitié<br/>& résumé avec tact"]
     RulesA --> FilterA
   end

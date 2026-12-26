@@ -29,6 +29,12 @@ Conséquences :
 - **Expiration naturelle et révision légère.** Les informations temporaires (ex. une convalescence ou un projet ponctuel) peuvent expirer automatiquement après un délai, et l'IA propose à l'occasion un résumé rapide de ce qu'un contact peut voir. Pour les sujets délicats, une confirmation rapide (« vérifier avant d'en parler ») reste possible même si la catégorie est ouverte.
 - **Fonctionnement progressif dès le premier jour.** Une fiche de contact locale peut déjà mémoriser les repères personnels d'une relation avant même que l'autre personne n'ait activé le lien mutuel.
 
+### Tout doit être intuitif : l'intention et la constance plutôt que les réglages
+
+- **Aucun paramètre obligatoire.** Tout doit être intuitif : l'usager n'a pas à jouer dans des paramètres ; ce sont l'intention naturelle et la constance dans le temps qui démontrent le niveau du lien. Après le double accord, le palier de chaque côté évolue naturellement, sans menu de réglages.
+- **Le consentement reste entier.** Le mode intuitif ne contourne jamais l'accord mutuel, le jardin secret, le filtre de saine amitié ni l'expiration naturelle. Les catégories sensibles restent fermées tant que la personne ne les a pas ouvertes, en langage courant si elle le souhaite.
+- **Contrôle toujours disponible.** Une personne peut à tout moment intervenir, verrouiller un palier, revenir au mode intuitif ou révoquer le lien, sans que cela soit nécessaire au fonctionnement.
+
 ## 2. Catégories d'information
 
 Chaque information de la mémoire personnelle est rangée dans une catégorie. La personne peut aussi régler un élément précis à part.

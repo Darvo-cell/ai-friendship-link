@@ -3,8 +3,9 @@
 Idée issue d'un consensus issu d'une discussion à deux entre Dany et Grok (Carina).
 
 Ce module simule, en mémoire, les règles du lien d'amitié entre deux IA :
-autorisation mutuelle, paliers simples et alignement discret, constance
-multi-canaux (suggestion seulement), jardin secret isolé, faits partageables
+autorisation mutuelle, mode intuitif sans paramètre (le palier vivant évolue
+selon l'intention et la constance), paliers simples et alignement discret,
+constance multi-canaux, jardin secret isolé, faits partageables
 avec filtre de saine amitié, découverte en double aveugle, journal d'accès et
 révocation immédiate.
 
@@ -179,7 +180,9 @@ class _Side:
     """Vue locale et privée d'une des deux personnes."""
 
     name: str
-    tier: Tier = Tier.FRIEND
+    # None = mode intuitif (par défaut) ; une valeur = palier verrouillé à la main.
+    locked_tier: Optional[Tier] = None
+    intentions: list = field(default_factory=list)  # chaleur observée, 0..1, jamais de texte brut
     context: RelationshipContext = RelationshipContext.FRIEND
     garden: _SecretGarden = field(default_factory=_SecretGarden)
     shareable_facts: list[ShareableFact] = field(default_factory=list)
@@ -195,14 +198,14 @@ class FriendshipLink:
 
     def __init__(
         self,
-        tier_a: Tier = Tier.FRIEND,
-        tier_b: Tier = Tier.FRIEND,
+        tier_a: Optional[Tier] = None,
+        tier_b: Optional[Tier] = None,
         context_a: RelationshipContext = RelationshipContext.FRIEND,
         context_b: RelationshipContext = RelationshipContext.FRIEND,
     ) -> None:
         self._sides = {
-            PARTY_A: _Side(PARTY_A, tier=tier_a, context=context_a),
-            PARTY_B: _Side(PARTY_B, tier=tier_b, context=context_b),
+            PARTY_A: _Side(PARTY_A, locked_tier=None if tier_a is None else Tier(tier_a), context=context_a),
+            PARTY_B: _Side(PARTY_B, locked_tier=None if tier_b is None else Tier(tier_b), context=context_b),
         }
         self.party_a_accepted = False
         self.party_b_accepted = False
@@ -242,10 +245,57 @@ class FriendshipLink:
         else:
             self.party_b_accepted = True
 
-    # -- 2. Paliers et contexte --------------------------------------------
+    # -- 2. Mode intuitif : l'intention et la constance démontrent le palier --
+    def observe_intention(self, party: str, warmth: float) -> None:
+        """Observe une intention naturelle exprimée à sa propre IA (chaleur,
+        façon de parler de l'autre comme d'un ami, etc.). Seule une valeur
+        légère entre 0 et 1 est conservée, jamais le texte brut, et rien
+        n'est transmis à l'autre personne."""
+        side = self._side(party)
+        if not 0.0 <= warmth <= 1.0:
+            raise ValueError("L'intention doit être entre 0 et 1.")
+        side.intentions.append(float(warmth))
+
+    def intention_score(self, party: str) -> Optional[float]:
+        side = self._side(party)
+        if not side.intentions:
+            return None
+        return round(sum(side.intentions) / len(side.intentions), 3)
+
+    def living_score(self, party: str) -> Optional[float]:
+        """Combine l'intention et la constance disponibles (moyenne simple)."""
+        parts = [v for v in (self.intention_score(party), self.consistency_score(party)) if v is not None]
+        if not parts:
+            return None
+        return round(sum(parts) / len(parts), 3)
+
+    def is_intuitive(self, party: str) -> bool:
+        return self._side(party).locked_tier is None
+
+    def _tier_of(self, party: str) -> Tier:
+        """Palier vivant d'une personne : verrouillé si elle l'a choisi,
+        sinon déduit de l'intention et de la constance. Sans aucun signal,
+        le lien commence prudemment au palier Connaissance."""
+        side = self._side(party)
+        if side.locked_tier is not None:
+            return side.locked_tier
+        score = self.living_score(party)
+        if score is None:
+            return Tier.ACQUAINTANCE
+        return self._tier_for_score(score)
+
+    # -- 2b. Contrôle manuel facultatif ------------------------------------
     def set_tier(self, party: str, tier: Tier) -> None:
-        """Choix privé d'une personne. Jamais visible par l'autre."""
-        self._side(party).tier = Tier(tier)
+        """Intervention facultative : la personne fixe et verrouille son palier.
+        Choix privé, jamais visible par l'autre."""
+        self.lock_tier(party, tier)
+
+    def lock_tier(self, party: str, tier: Tier) -> None:
+        self._side(party).locked_tier = Tier(tier)
+
+    def unlock_tier(self, party: str) -> None:
+        """Revient au mode intuitif : le palier suit de nouveau l'intention et la constance."""
+        self._side(party).locked_tier = None
 
     def set_context(self, party: str, context: RelationshipContext) -> None:
         self._side(party).context = RelationshipContext(context)
@@ -255,7 +305,8 @@ class FriendshipLink:
         side = self._side(party)
         return {
             "contact": self._other(party),
-            "my_tier": side.tier,
+            "my_tier": self._tier_of(party),
+            "intuitive": side.locked_tier is None,
             "my_context": side.context,
             "authorized_channels": tuple(sorted(side.authorized_channels)),
         }
@@ -264,7 +315,7 @@ class FriendshipLink:
     def effective_tier(self) -> Tier:
         """Plus bas commun dénominateur. Usage interne au moteur : cette valeur
         n'est jamais renvoyée à l'une ou l'autre personne."""
-        return min(self._sides[PARTY_A].tier, self._sides[PARTY_B].tier)
+        return min(self._tier_of(PARTY_A), self._tier_of(PARTY_B))
 
     # -- 4. Constance multi-canaux -----------------------------------------
     def authorize_channel(self, party: str, channel: str) -> None:
@@ -324,13 +375,15 @@ class FriendshipLink:
         return Tier.INNER_CIRCLE
 
     def suggest_tier(self, party: str) -> TierSuggestion:
-        """Suggère un palier à la personne elle-même. Ne change jamais rien."""
+        """Vue informative pour la personne elle-même. Ne change jamais rien :
+        en mode intuitif, le palier vivant suit déjà l'intention et la constance ;
+        si la personne a verrouillé son palier, la suggestion reste facultative."""
         side = self._side(party)
         score = self.consistency_score(party)
         used = tuple(sorted(c for c in side.signals if c in side.authorized_channels))
         if score is None:
             return TierSuggestion(
-                side.tier, None, None, used,
+                self._tier_of(party), None, None, used,
                 "Pas assez de signaux autorisés pour suggérer un palier.",
             )
         suggested = self._tier_for_score(score)
@@ -341,9 +394,9 @@ class FriendshipLink:
             RelationshipContext.FRIEND: "en tenant compte du lien d'amitié",
             RelationshipContext.ACQUAINTANCE: "en tenant compte d'une relation de connaissance",
         }[side.context]
-        if suggested == side.tier:
-            msg = f"La constance observée correspond à ton palier actuel ({TIER_LABELS_FR[side.tier]}), {tone}."
-        elif suggested > side.tier:
+        if suggested == self._tier_of(party):
+            msg = f"La constance observée correspond à ton palier actuel ({TIER_LABELS_FR[self._tier_of(party)]}), {tone}."
+        elif suggested > self._tier_of(party):
             msg = (
                 f"Suggestion : la constance et la participation observées pourraient justifier "
                 f"le palier {TIER_LABELS_FR[suggested]}, {tone}. À toi de décider."
@@ -353,10 +406,10 @@ class FriendshipLink:
                 f"Suggestion : la constance observée semble plus proche du palier "
                 f"{TIER_LABELS_FR[suggested]}, {tone}. À toi de décider."
             )
-        return TierSuggestion(side.tier, suggested, score, used, msg)
+        return TierSuggestion(self._tier_of(party), suggested, score, used, msg)
 
     def approve_tier_suggestion(self, party: str, tier: Tier) -> None:
-        """Seul un geste explicite de la personne change son palier."""
+        """Si la personne choisit d'appliquer une suggestion, son palier est verrouillé."""
         self.set_tier(party, tier)
 
     # -- 5. Jardin secret ----------------------------------------------------
