@@ -1,0 +1,101 @@
+# Architecture d'implémentation — Implementation Architecture
+
+*AI Friendship Link — Lien d'amitié entre IA*
+
+> Idée issue d'**un consensus issu d'une discussion à deux entre Dany et Grok (Carina)**.
+
+## 1. Règle d'or : accords totaux, confiance totale
+
+Aucune brique technique ne doit contourner le consentement humain.
+
+- **Aucune source n'est lue sans accord explicite.** Chaque canal (conversations IA, messagerie, X, Facebook, courriel) est **optionnel** et activé volontairement par l'usager.
+- **Aucun contenu brut n'est transmis à l'autre IA.** Les sources connectées servent uniquement à calculer des signaux légers de constance en privé, jamais à partager des messages privés ou des publications tels quels.
+- **Zéro zone grise.** Un usager doit toujours pouvoir voir ce qui est connecté, ce qui peut sortir, et tout couper en un geste.
+
+## 2. Vue d'ensemble des briques
+
+```mermaid
+flowchart TB
+  subgraph UserA["Espace privé — Personne A"]
+    SourcesA["Sources autorisées (optionnelles)<br/>Conversations IA · Messages · X · Facebook"] --> ConstanceA["Moteur de constance & contexte<br/>(signaux légers locaux)"]
+    VaultA[("Jardin secret<br/>strictement isolé")]
+    ShareA[("Faits partageables<br/>catégorie · palier · expiration")]
+    ConstanceA -.->|"Suggère un palier<br/>(validation humaine requise)"| RulesA["Règles & paliers de A<br/>(privés)"]
+    ShareA --> FilterA["Filtre de saine amitié<br/>& résumé avec tact"]
+    RulesA --> FilterA
+  end
+
+  subgraph Link["Couche de lien mutuel (anonyme)"]
+    Align["Alignement discret<br/>(plus bas commun dénominateur)"]
+    Blind["Découverte en double aveugle<br/>(points communs réels uniquement)"]
+  end
+
+  subgraph UserB["Espace privé — Personne B"]
+    FilterB["Filtre de saine amitié<br/>& résumé avec tact"]
+    VaultB[("Jardin secret<br/>strictement isolé")]
+  end
+
+  FilterA <--> Align
+  Align <--> FilterB
+  FilterA <--> Blind
+  Blind <--> FilterB
+```
+
+## 3. Les cinq briques clés
+
+### A. Carnet de contacts et poignée de main mutuelle
+- **Utile dès le jour 1** : chaque usager peut tenir une fiche locale privée pour ses contacts, avant même que l'autre personne n'active le lien.
+- **Double accord signé** : pour relier deux comptes, une invitation est envoyée et n'active le lien qu'une fois acceptée par les deux parties.
+- **Anonymat et humilité** : aucune liste publique, aucun compteur d'amis, aucune visibilité externe sur l'existence ou le niveau du lien.
+
+### B. Paliers simples et alignement discret
+- Quatre paliers simples : `acquaintance` (*Connaissance*), `friend` (*Ami*), `close` (*Proche*), `inner_circle` (*Cercle intime*), accompagnés d'un **contexte relationnel** (`ami`, `collègue`, `famille`, etc.).
+- **Plus bas commun dénominateur** : si la Personne A choisit `close` et la Personne B choisit `friend`, le lien applique automatiquement `friend` dans les deux sens, sans jamais révéler l'écart à l'une ou l'autre personne.
+
+### C. Moteur de constance multi-canaux (optionnel et privé)
+La constance reflète la relation réelle dans la durée, en croisant les sources que l'usager a explicitement autorisées :
+1. **Échanges directs** : régularité des conversations en messages ou courriels.
+2. **Interactions sociales** : échanges et réactions sur des plateformes connectées (ex. X, Facebook), selon les permissions disponibles et accordées.
+3. **Mentions naturelles** : régularité et nature des propos lorsque l'usager parle de ce contact à son IA.
+
+Le moteur ne modifie jamais un palier dans le dos de l'usager : il peut simplement **suggérer** un ajustement ou adapter le ton (ex. distinguer un collègue de travail d'un cousin ou d'un ami proche).
+
+### D. Mémoire étanche et filtre de saine amitié
+- **Séparation physique ou logique stricte** : le *jardin secret* (coffre privé) n'est jamais accessible au module de partage ni indexé pour les liens d'amitié.
+- **Faits structurés et temporaires** : chaque élément partageable porte une catégorie, un palier minimal, un mode (*résumé seulement*, *sur demande*, *me prévenir avant*) et une **date d'expiration** optionnelle pour les nouvelles temporaires.
+- **Filtre de saine amitié** : avant toute transmission, l'IA vérifie que l'information est respectueuse, pertinente pour le contexte du lien et utile à la relation.
+
+### E. Découverte en double aveugle de ce qui nous unit
+- Les deux IA comparent en privé les passions, sujets ou repères autorisés (par exemple via des empreintes chiffrées ou une comparaison vectorielle privée).
+- **Seules les correspondances réelles** ressortent pour nourrir les conversations ; tout ce qui n'est pas partagé par l'autre reste invisible.
+
+## 4. Exemple minimal de structure de données (JSON)
+
+```json
+{
+  "link_id": "opaque-bilateral-id",
+  "status": "active",
+  "mutual_consent": {
+    "party_a_accepted": true,
+    "party_b_accepted": true
+  },
+  "local_view": {
+    "contact_label": "Personne B",
+    "relationship_context": "friend",
+    "tier": "close",
+    "enabled_constancy_sources": ["ai_conversations", "direct_messages", "x"],
+    "shared_categories": {
+      "health_accessibility": { "visibility": "summary_only", "ask_before": true },
+      "life_updates": { "visibility": "circle", "expires_in_days": 60 },
+      "shared_interests": { "visibility": "double_blind" }
+    }
+  },
+  "effective_tier_private": "friend",
+  "private_vault_accessible": false
+}
+```
+
+## 5. Deux voies de déploiement
+
+1. **Intégration native sur une plateforme IA (ex. Grok)** : la voie la plus simple pour offrir l'expérience complète dès le départ, car l'identité, la mémoire, le consentement et l'interface de contacts sont déjà réunis au même endroit.
+2. **Couche sociale ouverte inter-IA** : une spécification légère au-dessus de protocoles existants (comme A2A ou MCP), permettant à deux assistants de fournisseurs différents d'appliquer les mêmes règles de consentement, d'alignement discret et de révocation.

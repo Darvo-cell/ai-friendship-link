@@ -70,7 +70,7 @@ flowchart LR
 | Access log | Clear, plain-language record of what was shared, with whom, and when |
 | Natural expiration & revocation | Temporary updates expire automatically; any link or rule can be revoked in one step |
 
-Full details (French): [docs/consent-model.md](docs/consent-model.md).
+Full details (French): [docs/consent-model.md](docs/consent-model.md) · Implementation architecture: [docs/architecture.md](docs/architecture.md).
 
 ## Key Use Cases
 

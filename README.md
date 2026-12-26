@@ -114,6 +114,7 @@ Détails et sources vérifiées : [docs/prior-art.md](docs/prior-art.md).
 | [docs/consent-model.md](docs/consent-model.md) | Modèle de consentement par personne et paramètres de confidentialité |
 | [docs/use-cases.md](docs/use-cases.md) | Cas d'usage concrets et humains |
 | [docs/prior-art.md](docs/prior-art.md) | Recherche de concepts similaires et analyse de la nouveauté |
+| [docs/architecture.md](docs/architecture.md) | Architecture d'implémentation, signaux de constance multi-canaux et schéma de données |
 
 ## Questions ouvertes
 
