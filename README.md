@@ -116,6 +116,16 @@ Détails et sources vérifiées : [docs/prior-art.md](docs/prior-art.md).
 | [docs/use-cases.md](docs/use-cases.md) | Cas d'usage concrets et humains |
 | [docs/prior-art.md](docs/prior-art.md) | Recherche de concepts similaires et analyse de la nouveauté |
 | [docs/architecture.md](docs/architecture.md) | Architecture d'implémentation, signaux de constance multi-canaux et schéma de données |
+| [prototype/](prototype/) | Prototype fonctionnel en Python 3 (sans dépendance) : moteur, démonstration et tests |
+
+## Prototype
+
+Un prototype fonctionnel est disponible dans [prototype/](prototype/) : un simulateur en Python 3, sans dépendance externe, qui applique les règles du lien d'amitié (accord mutuel, alignement discret, constance, jardin secret, saine amitié, double aveugle, journal et révocation).
+
+```bash
+python3 prototype/demo.py
+python3 -m unittest discover -s prototype -v
+```
 
 ## Questions ouvertes
 

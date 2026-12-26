@@ -94,6 +94,15 @@ Checked on December 26, 2026 across the public web and GitHub:
 
 Full research and sources (French): [docs/prior-art.md](docs/prior-art.md).
 
+## Prototype
+
+A working prototype lives in [prototype/](prototype/): a zero-dependency Python 3 simulator that applies the friendship-link rules (mutual consent, discreet alignment, consistency, secret garden, healthy friendship filter, double-blind common ground, access log, and revocation).
+
+```bash
+python3 prototype/demo.py
+python3 -m unittest discover -s prototype -v
+```
+
 ## Open Questions
 
 - How should assistants verify identity cleanly across different AI providers?
