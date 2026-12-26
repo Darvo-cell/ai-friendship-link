@@ -4,10 +4,11 @@
 
 > Idée issue d'**un consensus issu d'une discussion à deux entre Dany et Grok (Carina)**.
 
-## 1. Règle d'or : accords totaux, confiance totale
+## 1. Règle d'or : accords totaux, confiance totale et secret professionnel
 
-Aucune brique technique ne doit contourner le consentement humain.
+Aucune brique technique ne doit contourner le consentement humain ni trahir la confiance des usagers.
 
+- **Confiance du secret professionnel et non-nuisance.** Ce que les personnes échangent avec leur IA ou entre elles doit être traité avec une exigence de **secret professionnel** : jamais exploité pour porter préjudice, juger ou servir contre les individus, quoi qu'ils discutent entre eux. L'IA existe uniquement pour soutenir et servir les personnes, jamais pour se retourner contre elles.
 - **Aucune source n'est lue sans accord explicite.** Chaque canal (conversations IA, messagerie, X, Facebook, courriel) est **optionnel** et activé volontairement par l'usager.
 - **Aucun contenu brut n'est transmis à l'autre IA.** Les sources connectées servent uniquement à calculer des signaux légers de constance en privé, jamais à partager des messages privés ou des publications tels quels.
 - **Zéro zone grise.** Un usager doit toujours pouvoir voir ce qui est connecté, ce qui peut sortir, et tout couper en un geste.

@@ -24,11 +24,12 @@ Sans l'autorisation explicite des **deux personnes**, aucun partage n'a lieu ni 
 
 Exemple central : si deux amis (Personne A et Personne B) ont tous les deux autorisé leur lien d'amitié, alors lorsque la Personne A parle de la Personne B, l'IA peut lui transmettre avec tact une nouvelle importante que la Personne B a choisi de placer dans ce lien (par exemple un besoin d'accessibilité ou une étape de vie), et inversement dans l'autre sens.
 
-### Trois principes
+### Quatre principes fondamentaux
 
 1. **Autorisation mutuelle obligatoire entre les deux parties.** Le lien d'amitié doit être accepté par les deux personnes pour fonctionner dans les deux sens ; un seul côté ne suffit jamais.
 2. **Le consentement est réglé par personne et par information.** Chaque personne décide précisément quoi garder privé et quoi partager avec chaque ami.
-3. **Le lien est révocable à tout moment.** Si l'une des deux personnes retire son accord, le partage s'arrête immédiatement dans les deux sens.
+3. **Confiance du secret professionnel et non-nuisance.** Ce qui est échangé avec l'IA ou entre proches ne doit jamais porter préjudice ni être utilisé contre les individus, peu importe le sujet discuté.
+4. **Le lien est révocable à tout moment.** Si l'une des deux personnes retire son accord, le partage s'arrête immédiatement dans les deux sens.
 
 ### Contacts, humilité, anonymat, jardin secret et saine amitié
 

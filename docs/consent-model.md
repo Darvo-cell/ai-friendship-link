@@ -17,6 +17,7 @@ Conséquences :
 2. **Seul le sujet de l'information décide de son contenu.** Personne ne peut autoriser le partage d'une information sur quelqu'un d'autre, et l'IA ne retransmet jamais à un tiers ce qu'elle a appris par un lien d'amitié.
 3. **Chaque relation a ses propres réglages.** Une personne peut autoriser certaines informations pour un proche et d'autres pour un autre ami, et chacun fait de même de son côté.
 4. **Par défaut, rien n'est partagé.** Tout commence fermé ; chaque ouverture est un choix explicite.
+5. **Secret professionnel et non-nuisance.** Ce que les personnes confient à leur IA ou échangent entre elles ne doit jamais leur porter préjudice ni servir contre elles, peu importe le sujet de la discussion.
 
 ### Contacts, humilité, anonymat, jardin secret et filtre de saine amitié
 

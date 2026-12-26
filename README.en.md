@@ -24,7 +24,8 @@ Without explicit approval from **both people**, nothing is shared in either dire
 
 1. **Mutual two-party authorization.** Both people must accept the link for bidirectional sharing to exist. One side is never enough.
 2. **Per-person, per-category consent.** Everything starts private by default. Each person decides what to share with each contact.
-3. **Instant revocation.** Either person can narrow or break the link at any time, stopping future sharing immediately in both directions.
+3. **Professional-grade confidentiality and non-harm.** Conversations read by the AI must be held to a standard of professional confidentiality—never used to harm, judge, or work against individuals, regardless of what they discuss.
+4. **Instant revocation.** Either person can narrow or break the link at any time, stopping future sharing immediately in both directions.
 
 ### Humility, Anonymity, Consistency, and Common Ground
 
